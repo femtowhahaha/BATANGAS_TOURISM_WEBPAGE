@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Netanya Resort | Batangas Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8fbff; }
+        .nav-santorini { background-color: #003366 !important; }
+        .hero-title { color: #003366; font-weight: 700; }
+        .santorini-card { border: none; border-top: 5px solid #003366; border-radius: 10px; }
+        .img-main { 
+            border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,51,102,0.15); 
+            transition: transform 0.3s ease;
+        }
+        .img-main:hover { transform: scale(1.01); }
+        .highlight-icon { 
+            font-size: 2rem; 
+            color: #0056b3; 
+            background: #e7f1ff; 
+            padding: 15px; 
+            border-radius: 50%; 
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .footer-santorini { background: #002244; color: white; padding: 40px 0; }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark nav-santorini sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Logo" width="35" class="me-2 text-white">
+                <span class="fw-bold">BATANGAS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="hero-title display-4">Camp Netanya Resort & Spa</h1>
+                <p class="lead text-secondary">Mabini, Batangas | <span class="fw-bold text-primary">The Santorini of the Philippines</span></p>
+                <hr class="mx-auto w-25 border-primary opacity-100">
+            </div>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <img src="images/camp_netanya.png" alt="Camp Netanya Architecture" class="img-fluid img-main w-100" style="max-height: 500px; object-fit: cover;">
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <h2 class="h3 fw-bold mb-4 border-start border-4 border-primary ps-3">A Mediterranean Escape</h2>
+                <p class="text-secondary fs-5">
+                    Camp Netanya is famous for its stunning blue-and-white architecture, inspired by the world-renowned island of Santorini, Greece. Perched on the coast of Anilao, it offers breathtaking views of Balayan Bay and is one of the most <strong>"Instagrammable"</strong> spots in the entire province.
+                </p>
+
+                <div class="row mt-5 g-4 text-center">
+                    <div class="col-md-4">
+                        <i class="bi bi-water highlight-icon"></i>
+                        <h5 class="fw-bold">Infinity Pool</h5>
+                        <p class="small text-muted">Swim toward the horizon where the pool meets the bay.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-mask highlight-icon"></i>
+                        <h5 class="fw-bold">World-Class Diving</h5>
+                        <p class="small text-muted">Direct access to Anilao’s premier coral reefs.</p>
+                    </div>
+                    <div class="col-md-4">
+                        <i class="bi bi-camera highlight-icon"></i>
+                        <h5 class="fw-bold">Photo Spots</h5>
+                        <p class="small text-muted">Greek-inspired terraces perfect for travel photography.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card santorini-card shadow-sm p-4 h-100">
+                    <h3 class="h4 fw-bold mb-4">Visitor Guide</h3>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-ticket-perforated me-2"></i>Day Tours</h6>
+                        <p class="small text-secondary">Day passes are available if you're not staying overnight; includes lunch and pool access.</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold text-primary"><i class="bi bi-map me-2"></i>Location</h6>
+                        <p class="small text-secondary">Brgy. Bagalangit, Mabini. The roads are steep but the cliffside view is unrivaled.</p>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-auto">
+                        <a href="accommodations.html" class="btn btn-outline-primary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>Back
+                        </a>
+                        <a href="#" class="btn btn-primary btn-lg">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer-santorini">
+        <div class="container text-center">
+            <p class="mb-2">&copy; 2026 Batangas Tourism Portal | Discover Anilao</p>
+            <div class="small opacity-50">
+                <a href="#" class="text-white me-3 text-decoration-none">Terms</a>
+                <a href="#" class="text-white me-3 text-decoration-none">Privacy</a>
+                <a href="#" class="text-white text-decoration-none">Support</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+</body>
+</html>

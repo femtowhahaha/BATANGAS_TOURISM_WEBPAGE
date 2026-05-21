@@ -1,0 +1,223 @@
+/* --- 1. DESIGN TOKENS & VARIABLES --- */
+:root {
+    --batangas-moss-dark: #2c3320;   /* Deep text/footer color */
+    --batangas-moss-deep: #4A5D23;   /* Primary Brand Green */
+    --batangas-moss-sage: #8A9A5B;   /* Secondary/Accent Green */
+    --batangas-moss-light: #C1D09A;  /* Highlight/Cream Green */
+    --batangas-gold: #ffc107;        /* Warning/CTA accent */
+    --off-white: #fdfdfd;            /* Clean background */
+    --glass-white: rgba(255, 255, 255, 0.9);
+}
+
+/* --- 2. GLOBAL RESET & TYPOGRAPHY --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--off-white);
+    color: var(--batangas-moss-dark);
+    font-family: 'Inter', 'Poppins', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- 3. NAVIGATION (Bootstrap Override) --- */
+.navbar {
+    background-color: #ffffff !important;
+    border-bottom: 2px solid #eef0eb;
+    transition: all 0.4s ease-in-out;
+    padding: 15px 0;
+}
+
+/* JavaScript-triggered class for scroll effect */
+.navbar.scrolled {
+    padding: 8px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    background-color: var(--glass-white) !important;
+    backdrop-filter: blur(10px);
+}
+
+.brand-name {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--batangas-moss-deep);
+    letter-spacing: 1px;
+}
+
+.tagline-hero {
+    font-size: 0.8rem;
+    color: var(--batangas-moss-deep);
+    font-style: italic;
+    display: block;
+}
+
+.nav-link {
+    color: var(--batangas-moss-deep) !important;
+    font-weight: 600;
+    margin: 0 10px;
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--batangas-moss-sage);
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* --- 4. HERO SECTION --- */
+.hero-section {
+    background: linear-gradient(rgba(44, 51, 32, 0.75), rgba(74, 93, 35, 0.5)), 
+                url('../images/background_index.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Creates professional Parallax effect */
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.highlight {
+    color: var(--batangas-moss-light);
+}
+
+/* --- 5. CARDS & INTERACTIVITY --- */
+.card {
+    border: none;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(.25,.8,.25,1);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12) !important;
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.1);
+}
+
+/* --- 6. STATS & INFO BAR --- */
+.info-bar {
+    background-color: var(--batangas-moss-deep);
+    color: white;
+    padding: 3rem 0;
+    margin-top: -40px; /* Overlap effect */
+    z-index: 10;
+    position: relative;
+    border-radius: 10px;
+}
+
+.stat-item strong {
+    font-size: 2.8rem;
+    color: var(--batangas-moss-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+/* --- 7. MUNICIPALITY BADGES (Specific to LGUs Page) --- */
+.muni-badge {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    padding: 8px 18px;
+    margin: 5px;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: 0.3s ease;
+    color: var(--batangas-moss-dark);
+}
+
+.muni-badge:hover {
+    background: var(--batangas-moss-deep);
+    color: white !important;
+    transform: scale(1.05);
+    border-color: var(--batangas-moss-deep);
+}
+
+/* --- 8. FOOTER & UI UTILITIES --- */
+.main-footer {
+    background-color: var(--batangas-moss-dark);
+    color: rgba(255,255,255,0.8);
+    padding: 80px 0 30px;
+}
+
+.section-title {
+    font-weight: 800;
+    color: var(--batangas-moss-dark);
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 40px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--batangas-moss-sage);
+}
+
+.text-center .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--batangas-gold);
+    color: var(--batangas-moss-dark);
+    border: none;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    transform: scale(1.1);
+    background-color: #fff;
+}
+
+/* --- 9. RESPONSIVENESS --- */
+@media (max-width: 768px) {
+    .hero-section { min-height: 60vh; padding: 100px 0; }
+    .info-bar { margin-top: 0; }
+    .stat-item { margin-bottom: 25px; }
+}

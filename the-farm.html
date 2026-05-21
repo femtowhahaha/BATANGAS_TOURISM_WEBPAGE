@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Farm at San Benito | Batangas Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #f8faf8; color: #344e41; }
+        .navbar-wellness { background-color: #3a5a40 !important; }
+        
+        .hero-title { 
+            font-family: 'Playfair Display', serif; 
+            color: #344e41; 
+            font-weight: 700;
+            margin-top: 30px;
+        }
+
+        .img-wellness {
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 15px 35px rgba(52, 78, 65, 0.1);
+        }
+
+        /* The 5 Pillars Ribbon */
+        .pillar-nav {
+            background: #ffffff;
+            border-radius: 0 0 30px 30px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-bottom: 50px;
+        }
+
+        .pillar-item {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #a3b18a;
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            color: #3a5a40;
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .wellness-card {
+            background: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 30px;
+            height: 100%;
+            transition: 0.4s;
+            border: 1px solid #e9ecef;
+        }
+
+        .wellness-card:hover {
+            background: #f1f7f1;
+            transform: translateY(-5px);
+        }
+
+        .wellness-icon {
+            font-size: 2rem;
+            color: #588157;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .info-sidebar {
+            background: #dad7cd;
+            border-radius: 25px;
+            padding: 35px;
+            color: #3a5a40;
+        }
+
+        .btn-wellness {
+            background-color: #3a5a40;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 35px;
+            font-weight: 600;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-wellness:hover {
+            background-color: #344e41;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(58, 90, 64, 0.2);
+        }
+
+        footer { background: #344e41; color: #dad7cd; padding: 40px 0; }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-wellness sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Logo" width="35" class="me-2">
+                <span class="fw-bold">BATANGAS</span>
+            </a>
+            <div class="ms-auto">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5">
+        <div class="text-center mb-5">
+            <h1 class="hero-title display-4">The Farm at San Benito</h1>
+            <p class="text-muted fw-light">Lipa City, Batangas | A Holistic Wellness Sanctuary</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-11">
+                <img src="images/the_farm.png" alt="The Farm Wellness Resort" class="img-fluid img-wellness w-100" style="max-height: 500px; object-fit: cover;">
+                <div class="pillar-nav">
+                    <div class="row text-center gy-2">
+                        <div class="col pillar-item">Diagnose</div>
+                        <div class="col pillar-item">Cleanse</div>
+                        <div class="col pillar-item">Nourish</div>
+                        <div class="col pillar-item">Repair</div>
+                        <div class="col pillar-item">Sustain</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <div class="col-lg-7">
+                <h2 class="section-title">A Journey to Self-Care</h2>
+                <p class="lh-lg mb-5">
+                    The Farm at San Benito is an eco-luxury holistic medical wellness resort located in Lipa City. Set in a 48-hectare lush green jungle, it offers life-transformational retreats designed to reset the body and mind through a combination of science-based therapy and natural healing.
+                </p>
+
+                <h2 class="section-title">What to Expect</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="wellness-card shadow-sm">
+                            <i class="bi bi-flower1 wellness-icon"></i>
+                            <h6 class="fw-bold">Alive! Cuisine</h6>
+                            <p class="small text-muted mb-0">Organic, plant-based meals harvested directly from the resort's medicinal gardens.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="wellness-card shadow-sm">
+                            <i class="bi bi-droplets wellness-icon"></i>
+                            <h6 class="fw-bold">Hydrotherapy</h6>
+                            <p class="small text-muted mb-0">World-class water wellness facilities, Acqua pools, and personalized spa sanctuaries.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="wellness-card shadow-sm d-flex align-items-center">
+                            <i class="bi bi-moon-stars wellness-icon me-4 mb-0"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Mindful Movement</h6>
+                                <p class="small text-muted mb-0">Daily yoga, mandala flower meditation, and guided fitness treks through the lush estate.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="info-sidebar shadow-lg">
+                    <h4 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Your Retreat</h4>
+                    
+                    <div class="mb-4">
+                        <h6 class="fw-bold small text-uppercase opacity-75">The Environment</h6>
+                        <p class="small">Designed as a "tech-detox" zone. Reconnect with nature under 100-year-old mango trees and resident peacocks.</p>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold small text-uppercase opacity-75">Accommodations</h6>
+                        <p class="small">From rustic-luxe Leaf Villas to the Lakan Villa—featuring private pools and traditional Filipino architectural touches.</p>
+                    </div>
+
+                    <div class="mb-4 d-flex align-items-center">
+                        <i class="bi bi-clock-history me-3 fs-4"></i>
+                        <div>
+                            <h6 class="fw-bold small text-uppercase opacity-75 mb-0">Proximity</h6>
+                            <p class="small mb-0">90-minute scenic drive from Manila.</p>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-5">
+                        <a href="accommodations.html" class="btn btn-wellness">
+                            BACK TO ACCOMMODATIONS
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-75">&copy; 2026 Batangas Tourism Portal | Health & Wellness Sanctuary</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+</body>
+</html>

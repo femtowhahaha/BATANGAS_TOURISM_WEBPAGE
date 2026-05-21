@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Municipalities | Batangas Official Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --batangas-green: #004a23;
+            --batangas-gold: #ffc107;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f0f2f5; 
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section with Parallax Effect */
+        .hero-mini {
+            background: linear-gradient(rgba(0,74,35,0.85), rgba(0,74,35,0.85)), url('images/batangas-map-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        /* Search Bar Styling */
+        .search-container {
+            margin-top: -30px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .search-input {
+            border-radius: 50px;
+            padding: 15px 30px;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        /* Accordion & Card Customization */
+        .district-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .district-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .accordion-button {
+            font-size: 1.1rem;
+            padding: 20px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: #e8f5e9;
+            color: var(--batangas-green);
+            font-weight: bold;
+        }
+
+        /* Interactive Badges */
+        .muni-badge {
+            display: inline-block;
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 10px 20px;
+            margin: 6px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #333;
+            text-decoration: none;
+            cursor: default;
+        }
+
+        .muni-badge:hover {
+            background: var(--batangas-green);
+            color: white !important;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,74,35,0.2);
+        }
+
+        .city-tag {
+            background: var(--batangas-gold);
+            color: #000;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: 800;
+        }
+
+        /* Stats Counter */
+        .stat-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .counter {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--batangas-green);
+            display: block;
+        }
+
+        footer { background: #1a1d20; color: #888; padding: 50px 0; margin-top: 80px; }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: var(--batangas-green);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Logo" width="40" class="me-2">
+                <div>
+                    <span class="d-block fw-bold lh-1">BATANGAS</span>
+                    <small style="font-size: 0.6rem; letter-spacing: 1px;">LALAWIGAN NG MGA MAGIGITING</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-mini">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Cities & Municipalities</h1>
+            <p class="lead opacity-75">Discover the 34 vibrant local government units of Batangas Province</p>
+        </div>
+    </header>
+
+    <div class="container search-container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <input type="text" id="muniSearch" class="form-control form-control-lg search-input shadow" placeholder="🔍 Search for a town or city (e.g. Taal, Lipa)...">
+            </div>
+        </div>
+        
+        <div class="row mt-5 g-4">
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <span class="counter" data-target="5">0</span>
+                    <span class="text-muted small fw-bold text-uppercase">Component Cities</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <span class="counter" data-target="29">0</span>
+                    <span class="text-muted small fw-bold text-uppercase">Municipalities</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <span class="counter" data-target="6">0</span>
+                    <span class="text-muted small fw-bold text-uppercase">Districts</span>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="stat-box">
+                    <span class="counter" data-target="1078">0</span>
+                    <span class="text-muted small fw-bold text-uppercase">Barangays</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                
+                <div class="accordion" id="districtAccordion">
+                    
+                    <div class="accordion-item district-card">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#dist1">
+                                <i class="bi bi-geo-alt-fill me-2 text-success"></i> 1st District (Western Batangas)
+                            </button>
+                        </h2>
+                        <div id="dist1" class="accordion-collapse collapse show" data-bs-parent="#districtAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="d-flex flex-wrap">
+                                    <span class="muni-badge">Balayan</span>
+                                    <span class="muni-badge">Calaca <span class="city-tag">City</span></span>
+                                    <span class="muni-badge">Calatagan</span>
+                                    <span class="muni-badge">Lemery</span>
+                                    <span class="muni-badge">Lian</span>
+                                    <span class="muni-badge">Nasugbu</span>
+                                    <span class="muni-badge">Taal</span>
+                                    <span class="muni-badge">Tuy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item district-card">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dist2">
+                                <i class="bi bi-geo-alt-fill me-2 text-primary"></i> 2nd District
+                            </button>
+                        </h2>
+                        <div id="dist2" class="accordion-collapse collapse" data-bs-parent="#districtAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="d-flex flex-wrap">
+                                    <span class="muni-badge">Bauan</span>
+                                    <span class="muni-badge">Lobo</span>
+                                    <span class="muni-badge">Mabini</span>
+                                    <span class="muni-badge">San Luis</span>
+                                    <span class="muni-badge">San Pascual</span>
+                                    <span class="muni-badge">Tingloy</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item district-card">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dist3">
+                                <i class="bi bi-geo-alt-fill me-2 text-warning"></i> 3rd District (Taal Lake Area)
+                            </button>
+                        </h2>
+                        <div id="dist3" class="accordion-collapse collapse" data-bs-parent="#districtAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <div class="d-flex flex-wrap">
+                                    <span class="muni-badge">Agoncillo</span>
+                                    <span class="muni-badge">Alitagtag</span>
+                                    <span class="muni-badge">Balete</span>
+                                    <span class="muni-badge">Cuenca</span>
+                                    <span class="muni-badge">Laurel</span>
+                                    <span class="muni-badge">Malvar</span>
+                                    <span class="muni-badge">Mataasnakahoy</span>
+                                    <span class="muni-badge">San Nicolas</span>
+                                    <span class="muni-badge">Sta. Teresita</span>
+                                    <span class="muni-badge">Talisay</span>
+                                    <span class="muni-badge">Tanauan <span class="city-tag">City</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item district-card">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#dist4plus">
+                                <i class="bi bi-building-fill me-2 text-danger"></i> 4th, 5th, & 6th Districts
+                            </button>
+                        </h2>
+                        <div id="dist4plus" class="accordion-collapse collapse" data-bs-parent="#districtAccordion">
+                            <div class="accordion-body bg-light p-4">
+                                <h6 class="fw-bold mb-3 text-muted border-bottom pb-2">Major Cities</h6>
+                                <div class="d-flex flex-wrap mb-4">
+                                    <span class="muni-badge border-success bg-white"><i class="bi bi-star-fill text-warning me-2"></i>Batangas City <span class="city-tag">Capital</span></span>
+                                    <span class="muni-badge">Lipa <span class="city-tag">City</span></span>
+                                    <span class="muni-badge">Sto. Tomas <span class="city-tag">City</span></span>
+                                </div>
+                                <h6 class="fw-bold mb-3 text-muted border-bottom pb-2">Municipalities</h6>
+                                <div class="d-flex flex-wrap">
+                                    <span class="muni-badge">Ibaan</span>
+                                    <span class="muni-badge">Padre Garcia</span>
+                                    <span class="muni-badge">Rosario</span>
+                                    <span class="muni-badge">San Jose</span>
+                                    <span class="muni-badge">San Juan</span>
+                                    <span class="muni-badge">Taysan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> 
+
+                <div class="text-center mt-5 p-5 bg-white rounded-4 shadow-sm reveal">
+                    <i class="bi bi-compass fs-1 text-success mb-3 d-block"></i>
+                    <h3 class="fw-bold">Ready for an adventure?</h3>
+                    <p class="text-muted mb-4">Now that you've seen the map, explore the unique attractions each municipality has to offer.</p>
+                    <a href="explore.html" class="btn btn-success btn-lg px-5 rounded-pill shadow-lg hover-up">
+                        DISCOVER DESTINATIONS
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center mt-5">
+        <div class="container">
+            <div class="mb-3">
+                <img src="images/logo_batangas.png" alt="Logo" width="50" class="opacity-50">
+            </div>
+            <p class="mb-0">&copy; 2026 Provincial Government of Batangas | Tourism Portal</p>
+            <small class="text-secondary">Designed for the People of Batangas</small>
+        </div>
+    </footer>
+
+    <button id="btnBackToTop" class="btn btn-success rounded-circle shadow" style="position:fixed; bottom:30px; right:30px; display:none; width:50px; height:50px; z-index:1000;">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+    <script>
+        // 1. Live Search Filter
+        document.getElementById('muniSearch').addEventListener('input', function(e) {
+            const term = e.target.value.toLowerCase();
+            const badges = document.querySelectorAll('.muni-badge');
+            const accordions = document.querySelectorAll('.accordion-item');
+
+            badges.forEach(badge => {
+                const text = badge.textContent.toLowerCase();
+                if (text.includes(term)) {
+                    badge.style.display = 'inline-block';
+                    badge.classList.add('animate__animated', 'animate__fadeIn');
+                } else {
+                    badge.style.display = 'none';
+                }
+            });
+
+            // Expand all accordions if user is searching
+            if (term.length > 0) {
+                accordions.forEach(acc => {
+                    const collapse = acc.querySelector('.accordion-collapse');
+                    const bsCollapse = new bootstrap.Collapse(collapse, { toggle: false });
+                    bsCollapse.show();
+                });
+            }
+        });
+
+        // 2. Animated Stats Counter
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        // Trigger counter when visible
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting) animateCounters();
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.search-container'));
+
+        // 3. Back to Top Button
+        const backToTopBtn = document.getElementById('btnBackToTop');
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = "block";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        };
+        backToTopBtn.onclick = function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+    </script>
+</body>
+</html>

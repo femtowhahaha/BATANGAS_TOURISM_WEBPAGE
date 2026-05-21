@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Destinations | Batangas Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f8f9fa; }
+        .dest-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/destinations-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+        }
+        .card-dest {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            overflow: hidden;
+            height: 100%;
+        }
+        .card-dest:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+        .card-dest img {
+            height: 250px;
+            object-fit: cover;
+        }
+        .vibe-pill {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Logo" width="40" class="me-2">
+                <span class="fw-bold">BATANGAS</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="dest-header text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Premier <span class="text-warning">Destinations</span></h1>
+            <p class="lead">Hand-picked spots for every type of traveler.</p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+        <div class="row g-4">
+            
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/taal.png" class="card-img-top" alt="Taal Volcano">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-success mb-2 vibe-pill text-uppercase">Iconic Landmark</span>
+                        <h3 class="h5 fw-bold">Taal Volcano Island</h3>
+                        <p class="card-text text-muted small">No trip to Batangas is complete without seeing the world's smallest active volcano. Ideal for photography.</p>
+                        <a href="taal.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/maculot.png" class="card-img-top" alt="Mt. Maculot">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-danger mb-2 vibe-pill text-uppercase">Adventure & Hiking</span>
+                        <h3 class="h5 fw-bold">The Rockies, Cuenca</h3>
+                        <p class="card-text text-muted small">A must-visit for hikers. Stand atop the jagged rocks for a bird's-eye view of the entire province.</p>
+                        <a href="maculot.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/laiya.png" class="card-img-top" alt="Laiya Beach">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-primary mb-2 vibe-pill text-uppercase">Relaxation & Family</span>
+                        <h3 class="h5 fw-bold">Laiya Coast, San Juan</h3>
+                        <p class="card-text text-muted small">Perfect getaway for families. Long white sand stretches and a massive choice of beach resorts.</p>
+                        <a href="laiya.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/anilao.png" class="card-img-top" alt="Anilao Diving">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-info text-dark mb-2 vibe-pill text-uppercase">Diving & Nature</span>
+                        <h3 class="h5 fw-bold">Anilao Marine Sanctuary</h3>
+                        <p class="card-text text-muted small">Dive into marine biodiversity. World-class muck diving and vibrant coral gardens await.</p>
+                        <a href="anilao.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/taal_basilica.png" class="card-img-top" alt="Taal Basilica">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-warning text-dark mb-2 vibe-pill text-uppercase">History & Culture</span>
+                        <h3 class="h5 fw-bold">Taal Heritage Town</h3>
+                        <p class="card-text text-muted small">Walk Spanish-era streets and visit the Basilica of St. Martin de Tours, the largest in Asia.</p>
+                        <a href="heritage.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+                <div class="card card-dest shadow-sm">
+                    <img src="images/fortune.png" class="card-img-top" alt="Fortune Island">
+                    <div class="card-body">
+                        <span class="badge rounded-pill bg-secondary mb-2 vibe-pill text-uppercase">Off-the-grid</span>
+                        <h3 class="h5 fw-bold">Fortune Island, Nasugbu</h3>
+                        <p class="card-text text-muted small">Explore Grecian ruins on a secluded island. Perfect for cliff jumping and primitive camping.</p>
+                        <a href="fortune.html" class="stretched-link"></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-dark text-white py-4 text-center mt-5">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Batangas Tourism Portal | Ready for Adventure?</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+</body>
+</html>

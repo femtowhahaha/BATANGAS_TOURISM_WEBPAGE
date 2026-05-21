@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Stay | Batangas Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #fcfcfc; scroll-behavior: smooth; }
+        
+        /* Navbar Scroll Effect */
+        .navbar { transition: all 0.3s ease; }
+        .navbar.scrolled { padding: 5px 0; background: rgba(33, 37, 41, 0.95) !important; backdrop-filter: blur(10px); }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('images/accommodation-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0% 100%);
+        }
+
+        /* Search Bar Styling */
+        .search-wrapper { margin-top: -50px; z-index: 100; position: relative; }
+        .search-input { border-radius: 50px; padding: 15px 30px; border: none; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+        .card { transition: transform 0.3s ease, box-shadow 0.3s ease; border: none; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important; }
+        .card-img-top { height: 220px; object-fit: cover; }
+        
+        .amenities { font-size: 0.85rem; color: #6c757d; font-style: italic; }
+        .section-title { position: relative; padding-bottom: 10px; margin-bottom: 30px; font-weight: 700; }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #ffc107;
+        }
+
+        /* Reveal Animation */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        #btn-back-to-top { position: fixed; bottom: 20px; right: 20px; display: none; z-index: 100; border-radius: 50%; }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Logo" width="40" class="me-2">
+                <div>
+                    <span class="fw-bold d-block mb-0" style="line-height: 1;">BATANGAS</span>
+                    <small style="font-size: 0.6rem;">Lalawigan ng mga Magigiting</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Stay in <span class="text-warning">Batangas</span></h1>
+            <p class="lead">From world-class luxury resorts to cozy mountainside campsites.</p>
+        </div>
+    </header>
+
+    <div class="container search-wrapper">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0 ps-4 rounded-start-pill"><i class="bi bi-search"></i></span>
+                    <input type="text" id="staySearch" class="form-control search-input rounded-end-pill" placeholder="Search by resort name or location (e.g. Lipa, Nasugbu)...">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <section class="mb-5 hotel-section" data-category="premium">
+            <h2 class="section-title text-uppercase">Luxury & Wellness</h2>
+            <div class="row g-4">
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/the_farm.png" class="card-img-top" alt="The Farm">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2 text-uppercase">Premium</span>
+                            <h3 class="h5 fw-bold">The Farm at San Benito</h3>
+                            <p class="card-text text-muted small">Located in Lipa City, this is a world-renowned holistic wellness retreat.</p>
+                            <p class="amenities mb-0">Pools, Vegan Dining, Spa, Yoga</p>
+                            <a href="the-farm.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/pico_de_loro.png" class="card-img-top" alt="Pico de Loro">
+                        <div class="card-body">
+                            <span class="badge bg-success mb-2 text-uppercase">Premium</span>
+                            <h3 class="h5 fw-bold">Pico Sands Hotel</h3>
+                            <p class="card-text text-muted small">A beachfront hotel within the exclusive Hamilo Coast in Nasugbu.</p>
+                            <p class="amenities mb-0">Private Beach, Gym, Game Room</p>
+                            <a href="pico-sands.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 hotel-section" data-category="mid">
+            <h2 class="section-title text-uppercase">Beachfront & Mid-Range</h2>
+            <div class="row g-4">
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/acuaverde.png" class="card-img-top" alt="Acuaverde">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2 text-uppercase">Mid-Range</span>
+                            <h3 class="h5 fw-bold">Acuaverde Beach Resort</h3>
+                            <p class="card-text text-muted small">A pet-friendly, cozy resort in the heart of Laiya, San Juan.</p>
+                            <p class="amenities mb-0">Pet Zone, Bar, Beach Volley</p>
+                            <a href="acuaverde.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/camp_netanya.png" class="card-img-top" alt="Camp Netanya">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2 text-uppercase">Mid-Range</span>
+                            <h3 class="h5 fw-bold">Camp Netanya Resort</h3>
+                            <p class="card-text text-muted small">Experience "Little Santorini" in Anilao, Mabini. Perfect for divers.</p>
+                            <p class="amenities mb-0">Infinity Pool, Kayaking, Snorkeling</p>
+                            <a href="camp-netanya.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5 hotel-section" data-category="budget">
+            <h2 class="section-title text-uppercase">Budget & Glamping</h2>
+            <div class="row g-4">
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/glamping.png" class="card-img-top" alt="Glamping">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2 text-uppercase">Budget</span>
+                            <h3 class="h5 fw-bold">Duyan Guest House</h3>
+                            <p class="card-text text-muted small">A scenic mountainside stay near the hiking trails of Gulugod Baboy.</p>
+                            <p class="amenities mb-0">Tents, Common Kitchen, View Deck</p>
+                            <a href="duyan-guesthouse.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 reveal">
+                    <div class="card h-100 shadow-sm">
+                        <img src="images/homestay.png" class="card-img-top" alt="Taal Homestay">
+                        <div class="card-body">
+                            <span class="badge bg-secondary mb-2 text-uppercase">Budget</span>
+                            <h3 class="h5 fw-bold">Taal Heritage Homestays</h3>
+                            <p class="card-text text-muted small">Live like a local in the ancestral houses of Taal Heritage Town.</p>
+                            <p class="amenities mb-0">Traditional Breakfast, Historical Tour</p>
+                            <a href="taal-homestays.html" class="btn btn-outline-dark btn-sm mt-3">View details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button type="button" class="btn btn-warning btn-lg shadow" id="btn-back-to-top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container text-center">
+            <p class="small text-secondary mb-0">&copy; 2026 Provincial Government of Batangas.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+    <script>
+        // 1. Live Search functionality
+        document.getElementById('staySearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const text = card.innerText.toLowerCase();
+                const parentCol = card.closest('.col-md-6');
+                if (text.includes(searchTerm)) {
+                    parentCol.style.display = "block";
+                } else {
+                    parentCol.style.display = "none";
+                }
+            });
+        });
+
+        // 2. Navbar & Back to Top scroll effects
+        const navbar = document.querySelector('.navbar');
+        const mybutton = document.getElementById("btn-back-to-top");
+
+        window.onscroll = function() {
+            if (document.body.scrollTop > 50 || document.documentElement.scrollTop > 50) {
+                navbar.classList.add('scrolled');
+                mybutton.style.display = "block";
+            } else {
+                navbar.classList.remove('scrolled');
+                mybutton.style.display = "none";
+            }
+            reveal(); // Trigger scroll reveal
+        };
+
+        mybutton.onclick = function() {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        };
+
+        // 3. Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        reveal(); // Call once on load
+    </script>
+</body>
+</html>

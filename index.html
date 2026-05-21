@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batangas Tourism | Official Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --btg-green: #064e3b;
+            --btg-teal: #0f766e;
+            --btg-gold: #f5b301;
+            --btg-coral: #e85d4f;
+            --btg-ink: #17212b;
+            --btg-muted: #64748b;
+            --btg-soft: #f5f8f7;
+            --btg-line: #dbe5e2;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            color: var(--btg-ink);
+            background: #fff;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+            background: rgba(6, 78, 59, 0.84);
+            backdrop-filter: blur(14px);
+            transition: padding 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.65rem 0;
+            background: rgba(6, 78, 59, 0.96);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+        }
+
+        .navbar-brand img {
+            width: 44px;
+            height: 44px;
+            object-fit: contain;
+        }
+
+        .brand-title {
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        .brand-subtitle {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 0.62rem;
+            font-weight: 500;
+            letter-spacing: 0.08rem;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.78) !important;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff !important;
+        }
+
+        .hero-section {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(3, 33, 29, 0.9) 0%, rgba(6, 78, 59, 0.74) 44%, rgba(10, 20, 28, 0.35) 100%),
+                url('images/background_index.png') center/cover no-repeat;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            inset: auto 0 0;
+            height: 120px;
+            background: linear-gradient(to top, #fff, rgba(255, 255, 255, 0));
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 790px;
+            padding-top: 5rem;
+            padding-bottom: 7rem;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.45rem 0.8rem;
+            margin-bottom: 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            max-width: 780px;
+            font-size: clamp(2.6rem, 6vw, 5.7rem);
+            line-height: 0.98;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .hero-title span {
+            color: var(--btg-gold);
+        }
+
+        .hero-text {
+            max-width: 620px;
+            margin: 1.35rem 0 2rem;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: 1.08rem;
+            line-height: 1.8;
+        }
+
+        .btn-btg {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 48px;
+            padding: 0.75rem 1.2rem;
+            border-radius: 8px;
+            border: 0;
+            background: var(--btg-gold);
+            color: #201400;
+            font-weight: 800;
+            text-decoration: none;
+            box-shadow: 0 14px 26px rgba(245, 179, 1, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-btg:hover {
+            color: #201400;
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(245, 179, 1, 0.35);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 48px;
+            padding: 0.75rem 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: 8px;
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-ghost:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .quick-stats {
+            position: relative;
+            z-index: 2;
+            margin-top: -72px;
+        }
+
+        .stat-panel {
+            overflow: hidden;
+            border-radius: 8px;
+            background: #fff;
+            border: 1px solid var(--btg-line);
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+        }
+
+        .stat-item {
+            min-height: 132px;
+            padding: 1.45rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-right: 1px solid var(--btg-line);
+        }
+
+        .stat-item:last-child {
+            border-right: 0;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #ecfdf5;
+            color: var(--btg-green);
+            font-size: 1.35rem;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--btg-green);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            color: var(--btg-muted);
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        .section-pad {
+            padding: 6rem 0;
+        }
+
+        .section-kicker {
+            color: var(--btg-teal);
+            font-size: 0.82rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12rem;
+        }
+
+        .section-title {
+            margin-top: 0.35rem;
+            margin-bottom: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0;
+        }
+
+        .section-copy {
+            max-width: 660px;
+            color: var(--btg-muted);
+            line-height: 1.8;
+        }
+
+        .destination-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--btg-line);
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 50px rgba(15, 23, 42, 0.14);
+        }
+
+        .destination-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #dbe5e2;
+        }
+
+        .destination-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .destination-card:hover .destination-media img {
+            transform: scale(1.06);
+        }
+
+        .destination-badge {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            padding: 0.38rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.92);
+            color: var(--btg-green);
+            font-size: 0.72rem;
+            font-weight: 800;
+        }
+
+        .destination-body {
+            padding: 1.35rem;
+        }
+
+        .destination-body p {
+            color: var(--btg-muted);
+            line-height: 1.7;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--btg-teal);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .card-link:hover {
+            color: var(--btg-green);
+        }
+
+        .feature-band {
+            background:
+                linear-gradient(90deg, rgba(6, 78, 59, 0.94), rgba(15, 118, 110, 0.82)),
+                url('images/taal_basilica.png') center/cover no-repeat;
+            color: #fff;
+        }
+
+        .feature-band .section-copy {
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .feature-list {
+            display: grid;
+            gap: 0.85rem;
+            margin: 2rem 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+        }
+
+        .feature-list i {
+            color: var(--btg-gold);
+        }
+
+        .food-section {
+            background: var(--btg-soft);
+        }
+
+        .food-card {
+            height: 100%;
+            padding: 1.5rem;
+            border: 1px solid var(--btg-line);
+            border-radius: 8px;
+            background: #fff;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .food-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(15, 118, 110, 0.35);
+        }
+
+        .food-icon {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 1.1rem;
+            border-radius: 8px;
+            background: #fff7db;
+            color: #9a6700;
+            font-size: 1.45rem;
+        }
+
+        .food-card p {
+            margin-bottom: 0;
+            color: var(--btg-muted);
+            line-height: 1.7;
+        }
+
+        footer {
+            background: #101820;
+            color: rgba(255, 255, 255, 0.76);
+        }
+
+        footer a {
+            color: rgba(255, 255, 255, 0.72);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: #fff;
+        }
+
+        #backToTop {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 48px;
+            height: 48px;
+            display: none;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            z-index: 1000;
+            background: var(--btg-gold);
+            color: #201400;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.22);
+        }
+
+        #backToTop.show {
+            display: grid;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-section {
+                min-height: auto;
+            }
+
+            .hero-content {
+                padding-top: 7rem;
+            }
+
+            .stat-item {
+                border-right: 0;
+                border-bottom: 1px solid var(--btg-line);
+            }
+
+            .stat-item:last-child {
+                border-bottom: 0;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-title {
+                font-size: 2.55rem;
+            }
+
+            .hero-text {
+                font-size: 1rem;
+            }
+
+            .hero-actions {
+                display: grid !important;
+            }
+
+            .section-pad {
+                padding: 4rem 0;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="style/site-effects.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Batangas logo" class="me-2">
+                <span>
+                    <span class="fw-bold brand-title">BATANGAS</span>
+                    <span class="brand-subtitle">LALAWIGAN NG MGA MAGIGITING</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tourist-spots.html">Tourist Spots</a></li>
+                    <li class="nav-item"><a class="nav-link" href="festivals.html">Festivals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <i class="bi bi-compass"></i>
+                    Official Tourism Portal
+                </div>
+                <h1 class="hero-title">Discover the best of <span>Batangas</span></h1>
+                <p class="hero-text">From heritage towns and scenic volcano views to dive sites, beaches, resorts, and signature local food, plan a trip that fits your pace.</p>
+                <div class="hero-actions d-flex flex-wrap gap-3">
+                    <a href="explore.html" class="btn-btg">
+                        Explore Now
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a href="destinations.html" class="btn-ghost">
+                        View Destinations
+                        <i class="bi bi-map"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stat-panel">
+                <div class="row g-0">
+                    <div class="col-lg-4">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="bi bi-geo-alt"></i></div>
+                            <div>
+                                <span class="stat-number">34</span>
+                                <span class="stat-label">Cities and municipalities to explore</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="bi bi-water"></i></div>
+                            <div>
+                                <span class="stat-number">15+</span>
+                                <span class="stat-label">Marine sanctuaries and dive areas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="stat-item">
+                            <div class="stat-icon"><i class="bi bi-sun"></i></div>
+                            <div>
+                                <span class="stat-number">100+</span>
+                                <span class="stat-label">Resorts, stays, and getaway options</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section class="section-pad">
+            <div class="container">
+                <div class="row align-items-end mb-4">
+                    <div class="col-lg-7">
+                        <span class="section-kicker">Must-Visit Places</span>
+                        <h2 class="section-title display-6">Start with the icons</h2>
+                        <p class="section-copy mb-lg-0">These favorites give first-time visitors a strong taste of Batangas: nature, open water, island views, and local character.</p>
+                    </div>
+                    <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+                        <a href="destinations.html" class="card-link">See all destinations <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <article class="destination-card">
+                            <div class="destination-media">
+                                <img src="images/taal.png" alt="Taal Volcano and Lake">
+                                <span class="destination-badge">Iconic Landmark</span>
+                            </div>
+                            <div class="destination-body">
+                                <h3 class="h5 fw-bold">Taal Volcano and Lake</h3>
+                                <p>See one of the province's most recognized views and enjoy nearby ridge-side stops, food spots, and photo points.</p>
+                                <a href="taal.html" class="card-link">Read more <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <article class="destination-card">
+                            <div class="destination-media">
+                                <img src="images/mabini_diving.png" alt="Anilao diving in Mabini">
+                                <span class="destination-badge">Diving and Reefs</span>
+                            </div>
+                            <div class="destination-body">
+                                <h3 class="h5 fw-bold">Anilao, Mabini</h3>
+                                <p>Explore clear waters, reef life, and dive resorts in one of the country's best-known scuba diving destinations.</p>
+                                <a href="anilao.html" class="card-link">Read more <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4 reveal">
+                        <article class="destination-card">
+                            <div class="destination-media">
+                                <img src="images/fortune.png" alt="Fortune Island in Nasugbu">
+                                <span class="destination-badge">Island Escape</span>
+                            </div>
+                            <div class="destination-body">
+                                <h3 class="h5 fw-bold">Fortune Island, Nasugbu</h3>
+                                <p>Visit dramatic coastal ruins, blue water, and open island scenery for a memorable day trip or beach adventure.</p>
+                                <a href="fortune.html" class="card-link">Read more <i class="bi bi-arrow-right"></i></a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-band section-pad">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-7">
+                        <span class="section-kicker text-warning">Heritage and Culture</span>
+                        <h2 class="section-title display-6">Walk through Batangas history</h2>
+                        <p class="section-copy">Taal Heritage Town brings together ancestral houses, old churches, craft traditions, and stories that shaped the province's identity.</p>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Basilica of St. Martin de Tours</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Preserved ancestral houses and museums</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Local crafts, food, and cultural tours</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                        <a href="heritage.html" class="btn-btg">Learn History <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="food-section section-pad">
+            <div class="container">
+                <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+                    <span class="section-kicker">Taste of Batangas</span>
+                    <h2 class="section-title display-6">Local flavors worth the trip</h2>
+                    <p class="section-copy mx-auto">A good Batangas itinerary leaves room for warm bowls, bold coffee, and slow meals after a day outdoors.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4 reveal">
+                        <div class="food-card">
+                            <div class="food-icon"><i class="bi bi-bowl-hot"></i></div>
+                            <h3 class="h5 fw-bold">Lomi</h3>
+                            <p>Thick egg noodles in a rich, savory broth, often topped with chicharon, liver, meat, and a squeeze of calamansi.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="food-card">
+                            <div class="food-icon"><i class="bi bi-cup-hot"></i></div>
+                            <h3 class="h5 fw-bold">Kapeng Barako</h3>
+                            <p>Strong, aromatic Liberica coffee closely associated with Lipa and the province's long coffee-growing tradition.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 reveal">
+                        <div class="food-card">
+                            <div class="food-icon"><i class="bi bi-fire"></i></div>
+                            <h3 class="h5 fw-bold">Bulalo</h3>
+                            <p>A comforting beef shank and bone marrow soup, best enjoyed hot after cool ridge views or a long road trip.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 align-items-start">
+                <div class="col-md-6">
+                    <h2 class="h4 fw-bold text-white">Batangas Tourism</h2>
+                    <p class="mb-0" style="max-width: 440px;">The official travel portal for the Province of Batangas. Explore destinations, plan your stay, and discover local culture.</p>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold text-white">Explore</h3>
+                    <ul class="list-unstyled d-grid gap-2 mb-0">
+                        <li><a href="municipalities.html">Municipalities</a></li>
+                        <li><a href="destinations.html">Destinations</a></li>
+                        <li><a href="accommodations.html">Accommodations</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h3 class="h6 fw-bold text-white">Information</h3>
+                    <ul class="list-unstyled d-grid gap-2 mb-0">
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="advisory.html">Travel Advisory</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="border-secondary my-4">
+            <p class="small mb-0 text-center">&copy; 2026 Provincial Government of Batangas. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+    <script>
+        const nav = document.querySelector('.navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        function updateScrollState() {
+            nav.classList.toggle('scrolled', window.scrollY > 40);
+            backToTop.classList.toggle('show', window.scrollY > 420);
+        }
+
+        updateScrollState();
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+    </script>
+</body>
+</html>

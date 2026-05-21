@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Spots | Batangas Tourism</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style/site-effects.css">
+    <style>
+        :root {
+            --btg-green: #064e3b;
+            --btg-teal: #0f766e;
+            --btg-gold: #f5b301;
+            --btg-coral: #e85d4f;
+            --btg-ink: #17212b;
+            --btg-muted: #64748b;
+            --btg-soft: #f5f8f7;
+            --btg-line: #dbe5e2;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--btg-ink);
+            background: var(--btg-soft);
+        }
+
+        .navbar {
+            background: rgba(6, 78, 59, 0.96) !important;
+        }
+
+        .navbar-brand img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+        }
+
+        .brand-subtitle {
+            display: block;
+            margin-top: 0.15rem;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.62rem;
+            letter-spacing: 0.06rem;
+        }
+
+        .hero-spots {
+            min-height: 58vh;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background:
+                linear-gradient(90deg, rgba(3, 33, 29, 0.92), rgba(6, 78, 59, 0.68)),
+                url('images/background_index.png') center/cover no-repeat;
+        }
+
+        .hero-spots h1 {
+            max-width: 820px;
+            font-size: clamp(2.35rem, 5.6vw, 5rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: 0;
+        }
+
+        .hero-spots p {
+            max-width: 700px;
+            color: rgba(255, 255, 255, 0.86);
+            line-height: 1.75;
+        }
+
+        .toolbar {
+            position: relative;
+            z-index: 3;
+            margin-top: -44px;
+            padding: 1rem;
+            border: 1px solid var(--btg-line);
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12);
+        }
+
+        .form-control,
+        .form-select {
+            min-height: 46px;
+            border-color: var(--btg-line);
+            border-radius: 8px;
+        }
+
+        .spots-section {
+            padding: 4rem 0 5rem;
+        }
+
+        .section-kicker {
+            color: var(--btg-teal);
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+        }
+
+        .spot-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--btg-line);
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+        }
+
+        .spot-image {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: #dbe5e2;
+        }
+
+        .spot-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.45s ease;
+        }
+
+        .spot-card:hover .spot-image img {
+            transform: scale(1.06);
+        }
+
+        .category-badge {
+            position: absolute;
+            left: 1rem;
+            bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--btg-green);
+            font-size: 0.73rem;
+            font-weight: 800;
+        }
+
+        .spot-body {
+            padding: 1.35rem;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--btg-teal);
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .spot-description {
+            color: var(--btg-muted);
+            line-height: 1.7;
+        }
+
+        .spot-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .meta-item {
+            min-height: 76px;
+            padding: 0.8rem;
+            border: 1px solid var(--btg-line);
+            border-radius: 8px;
+            background: var(--btg-soft);
+        }
+
+        .meta-label {
+            display: block;
+            color: var(--btg-muted);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .meta-value {
+            display: block;
+            margin-top: 0.2rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--btg-ink);
+        }
+
+        .btn-details {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 44px;
+            width: 100%;
+            border-radius: 8px;
+            background: var(--btg-green);
+            color: #fff;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .btn-details:hover {
+            background: var(--btg-teal);
+            color: #fff;
+        }
+
+        .empty-state {
+            display: none;
+            padding: 2rem;
+            border: 1px dashed var(--btg-line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--btg-muted);
+            text-align: center;
+        }
+
+        footer {
+            background: #101820;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+        @media (max-width: 575.98px) {
+            .spot-meta {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo_batangas.png" alt="Batangas logo" class="me-2">
+                <span>
+                    <span class="fw-bold d-block lh-1">BATANGAS</span>
+                    <span class="brand-subtitle">Lalawigan ng mga Magigiting</span>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+                    <li class="nav-item"><a class="nav-link" href="municipalities.html">Municipalities</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="tourist-spots.html">Tourist Spots</a></li>
+                    <li class="nav-item"><a class="nav-link" href="destinations.html">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="accommodations.html">Accommodations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-spots">
+        <div class="container py-5">
+            <span class="section-kicker text-warning">Batangas Philippines Tourism</span>
+            <h1 class="mt-3">Tourist spots in Batangas Province</h1>
+            <p class="lead mt-3 mb-0">Browse beaches, mountains, historical sites, islands, food stops, and adventure destinations across Batangas.</p>
+        </div>
+    </header>
+
+    <section class="container">
+        <div class="toolbar">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-7">
+                    <label class="form-label fw-bold" for="spotSearch">Search destination</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input type="search" id="spotSearch" class="form-control" placeholder="Search by name, municipality, city, or category">
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <label class="form-label fw-bold" for="categoryFilter">Filter by category</label>
+                    <select id="categoryFilter" class="form-select">
+                        <option value="all">All categories</option>
+                        <option value="Beach">Beach</option>
+                        <option value="Mountain">Mountain</option>
+                        <option value="Waterfall">Waterfall</option>
+                        <option value="Historical Site">Historical Site</option>
+                        <option value="Island">Island</option>
+                        <option value="Food Destination">Food Destination</option>
+                        <option value="Adventure">Adventure</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="spots-section">
+        <div class="container">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+                <div>
+                    <span class="section-kicker">Directory</span>
+                    <h2 class="display-6 fw-bold mb-0">Featured tourist spots</h2>
+                </div>
+                <p id="resultCount" class="fw-bold text-muted mb-0">Showing 12 destinations</p>
+            </div>
+
+            <div id="spotsGrid" class="row g-4">
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Historical Site" data-search="taal volcano and lake tagaytay taal historical site volcano lake">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/taal.png" alt="Taal Volcano and Lake">
+                            <span class="category-badge"><i class="bi bi-bank"></i> Historical Site</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Taal / Tagaytay Ridge Area</div>
+                            <h3 class="h5 fw-bold mt-2">Taal Volcano and Lake</h3>
+                            <p class="spot-description">One of the most iconic views in Batangas, known for its scenic lake setting and volcano landscape.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Viewpoint fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Daytime viewing</span></div>
+                            </div>
+                            <a href="taal.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Adventure" data-search="anilao mabini adventure diving reef scuba">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/mabini_diving.png" alt="Anilao diving in Mabini">
+                            <span class="category-badge"><i class="bi bi-compass"></i> Adventure</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Mabini</div>
+                            <h3 class="h5 fw-bold mt-2">Anilao Diving Spots</h3>
+                            <p class="spot-description">A favorite scuba diving and snorkeling area with colorful reefs, marine life, and coastal resorts.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Resort/dive fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">By resort schedule</span></div>
+                            </div>
+                            <a href="anilao.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Island" data-search="fortune island nasugbu island beach ruins">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/fortune.png" alt="Fortune Island in Nasugbu">
+                            <span class="category-badge"><i class="bi bi-water"></i> Island</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Nasugbu</div>
+                            <h3 class="h5 fw-bold mt-2">Fortune Island</h3>
+                            <p class="spot-description">A dramatic island destination with Grecian-inspired ruins, blue water, and day-trip beach scenery.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Boat/package fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Day tours recommended</span></div>
+                            </div>
+                            <a href="fortune.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Beach" data-search="laiya beach san juan white sand beach resorts">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/laiya.png" alt="Laiya Beach in San Juan">
+                            <span class="category-badge"><i class="bi bi-sun"></i> Beach</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> San Juan</div>
+                            <h3 class="h5 fw-bold mt-2">Laiya Beach</h3>
+                            <p class="spot-description">A popular beach area known for family-friendly resorts, long coastlines, and weekend getaways.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Resort rates vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">By resort schedule</span></div>
+                            </div>
+                            <a href="laiya.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Mountain" data-search="mount maculot rockies cuenca mountain hiking">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/maculot.png" alt="Mt. Maculot in Cuenca">
+                            <span class="category-badge"><i class="bi bi-triangle"></i> Mountain</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Cuenca</div>
+                            <h3 class="h5 fw-bold mt-2">Mt. Maculot Rockies</h3>
+                            <p class="spot-description">A hiking favorite with ridge views overlooking Taal Lake and surrounding Batangas landscapes.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Registration fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Day hikes recommended</span></div>
+                            </div>
+                            <a href="maculot.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Mountain" data-search="gulugod baboy mabini mountain hiking adventure">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/gulugod.png" alt="Mt. Gulugod Baboy">
+                            <span class="category-badge"><i class="bi bi-triangle"></i> Mountain</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Mabini</div>
+                            <h3 class="h5 fw-bold mt-2">Mt. Gulugod Baboy</h3>
+                            <p class="spot-description">A beginner-friendly hiking destination with rolling hills and sea views near Anilao.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Registration fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Day hikes recommended</span></div>
+                            </div>
+                            <a href="gulugod.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Historical Site" data-search="taal basilica heritage town historical site taal">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/taal_basilica.png" alt="Taal Basilica">
+                            <span class="category-badge"><i class="bi bi-bank"></i> Historical Site</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Taal</div>
+                            <h3 class="h5 fw-bold mt-2">Taal Heritage Town</h3>
+                            <p class="spot-description">A historic town with ancestral houses, old streets, museums, and the Basilica of St. Martin de Tours.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Some museums may charge</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Daytime visits best</span></div>
+                            </div>
+                            <a href="heritage.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Island" data-search="verde island passage batangas city island marine biodiversity">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/verdepassage.png" alt="Verde Island Passage">
+                            <span class="category-badge"><i class="bi bi-water"></i> Island</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Batangas City</div>
+                            <h3 class="h5 fw-bold mt-2">Verde Island Passage</h3>
+                            <p class="spot-description">A marine biodiversity corridor with island life, coral reefs, and responsible eco-tourism experiences.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Boat/homestay fees vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Coordinate boat trips</span></div>
+                            </div>
+                            <a href="verde.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Food Destination" data-search="lomi batangas food destination local cuisine">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/background_index.png" alt="Batangas food destination">
+                            <span class="category-badge"><i class="bi bi-cup-hot"></i> Food Destination</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Lipa / Batangas City / Provincewide</div>
+                            <h3 class="h5 fw-bold mt-2">Batangas Lomi Houses</h3>
+                            <p class="spot-description">Try thick, savory Batangas lomi served hot with toppings, calamansi, and local condiments.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">No entrance fee</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Varies by restaurant</span></div>
+                            </div>
+                            <a href="explore.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Beach" data-search="nasugbu beach pico de loro beach resort">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/pico_de_loro.png" alt="Nasugbu beach resort">
+                            <span class="category-badge"><i class="bi bi-sun"></i> Beach</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Nasugbu</div>
+                            <h3 class="h5 fw-bold mt-2">Nasugbu Beaches</h3>
+                            <p class="spot-description">Coastal getaways with coves, resort beaches, water activities, and mountain-meets-sea scenery.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Resort rates vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">By resort schedule</span></div>
+                            </div>
+                            <a href="nasugbu.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Adventure" data-search="camp netanya mabini adventure snorkeling kayaking resort">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/camp_netanya.png" alt="Camp Netanya Mabini">
+                            <span class="category-badge"><i class="bi bi-compass"></i> Adventure</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Mabini</div>
+                            <h3 class="h5 fw-bold mt-2">Camp Netanya</h3>
+                            <p class="spot-description">A Santorini-inspired coastal resort near Anilao with snorkeling, kayaking, and sea views.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">Day tour/stay rates vary</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">By resort schedule</span></div>
+                            </div>
+                            <a href="camp-netanya.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4 spot-item" data-category="Waterfall" data-search="waterfall batangas nature adventure waterfall">
+                    <article class="spot-card">
+                        <div class="spot-image">
+                            <img src="images/gulugod.png" alt="Batangas nature stop">
+                            <span class="category-badge"><i class="bi bi-droplet"></i> Waterfall</span>
+                        </div>
+                        <div class="spot-body">
+                            <div class="location"><i class="bi bi-geo-alt-fill"></i> Batangas Province</div>
+                            <h3 class="h5 fw-bold mt-2">Nature and Waterfall Stops</h3>
+                            <p class="spot-description">Seasonal nature stops and falls are best visited with local guidance, especially after rainy periods.</p>
+                            <div class="spot-meta">
+                                <div class="meta-item"><span class="meta-label">Entrance Fee</span><span class="meta-value">May vary by site</span></div>
+                                <div class="meta-item"><span class="meta-label">Opening Hours</span><span class="meta-value">Daytime only</span></div>
+                            </div>
+                            <a href="explore.html" class="btn-details">View Details <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div id="emptyState" class="empty-state mt-4">
+                <h3 class="h5 fw-bold">No destinations found</h3>
+                <p class="mb-0">Try another keyword or choose a different category.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2026 Batangas Tourism Portal</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="style/site-effects.js"></script>
+    <script>
+        const searchInput = document.getElementById('spotSearch');
+        const categoryFilter = document.getElementById('categoryFilter');
+        const spots = Array.from(document.querySelectorAll('.spot-item'));
+        const resultCount = document.getElementById('resultCount');
+        const emptyState = document.getElementById('emptyState');
+
+        function filterSpots() {
+            const query = searchInput.value.trim().toLowerCase();
+            const category = categoryFilter.value;
+            let visibleCount = 0;
+
+            spots.forEach((spot) => {
+                const matchesSearch = spot.dataset.search.includes(query);
+                const matchesCategory = category === 'all' || spot.dataset.category === category;
+                const isVisible = matchesSearch && matchesCategory;
+
+                spot.style.display = isVisible ? '' : 'none';
+                if (isVisible) visibleCount += 1;
+            });
+
+            resultCount.textContent = `Showing ${visibleCount} destination${visibleCount === 1 ? '' : 's'}`;
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        searchInput.addEventListener('input', filterSpots);
+        categoryFilter.addEventListener('change', filterSpots);
+    </script>
+</body>
+</html>
